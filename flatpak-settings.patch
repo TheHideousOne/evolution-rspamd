@@ -1,0 +1,50 @@
+--- a/config.c
++++ b/config.c
+@@ -31,9 +31,10 @@
+ 
+ G_MODULE_EXPORT GtkWidget *e_plugin_lib_get_configure_widget(gpointer plugin)
+ {
++    GSettings *prefs = rspamd_settings();
++    if (!prefs) return gtk_label_new("Rspamd settings unavailable");
+     GtkWidget *box = gtk_grid_new();
+     GtkGrid *grid = GTK_GRID(box);
+-    GSettings *prefs = g_settings_new(PLUGIN_ID);
+     g_object_set_data_full(G_OBJECT(box), "prefs", prefs, g_object_unref);
+     gtk_grid_set_column_spacing(grid, 16);
+     gtk_grid_set_row_spacing(grid, 8);
+--- a/module.c
++++ b/module.c
+@@ -22,7 +22,8 @@
+     if (!score_enabled()) return FALSE;
+     CamelMimePart *mime = e_mail_part_ref_mime_part(part);
+     if (mime) {
+-        g_autoptr(GSettings) prefs = g_settings_new(PLUGIN_ID);
++        g_autoptr(GSettings) prefs = rspamd_settings();
++        if (!prefs) { g_object_unref(mime); return FALSE; }
+         g_autofree char *theme = g_settings_get_string(prefs, "theme");
+         const GdkRGBA *bg = e_mail_formatter_get_color(formatter, E_MAIL_FORMATTER_COLOR_BODY);
+         gboolean dark = g_str_equal(theme, "dark") ||
+--- a/preferences.h
++++ b/preferences.h
+@@ -20,3 +20,21 @@
+     g_free(hex);
+     return g_strdup(palette[dark][index]);
+ }
++
++static inline GSettings *rspamd_settings(void)
++{
++#ifdef RSPAMD_FLATPAK_EXTENSION
++    g_autoptr(GError) error = NULL;
++    g_autoptr(GSettingsSchemaSource) source = g_settings_schema_source_new_from_directory(
++        "/app/evolution/extensions/rspamd/share/evolution-rspamd/schemas",
++        g_settings_schema_source_get_default(), FALSE, &error);
++    if (!source) {
++        g_warning("Rspamd settings unavailable: %s", error->message);
++        return NULL;
++    }
++    g_autoptr(GSettingsSchema) schema = g_settings_schema_source_lookup(source, PLUGIN_ID, FALSE);
++    return schema ? g_settings_new_full(schema, NULL, NULL) : NULL;
++#else
++    return g_settings_new(PLUGIN_ID);
++#endif
++}

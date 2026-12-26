@@ -31,10 +31,9 @@ static void reset_colors(GtkButton *button, GSettings *prefs)
 
 G_MODULE_EXPORT GtkWidget *e_plugin_lib_get_configure_widget(gpointer plugin)
 {
-    GSettings *prefs = rspamd_settings();
-    if (!prefs) return gtk_label_new("Rspamd settings unavailable");
     GtkWidget *box = gtk_grid_new();
     GtkGrid *grid = GTK_GRID(box);
+    GSettings *prefs = g_settings_new(PLUGIN_ID);
     g_object_set_data_full(G_OBJECT(box), "prefs", prefs, g_object_unref);
     gtk_grid_set_column_spacing(grid, 16);
     gtk_grid_set_row_spacing(grid, 8);

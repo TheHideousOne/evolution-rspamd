@@ -22,8 +22,7 @@ static gboolean format_report(EMailFormatterExtension *extension,
     if (!score_enabled()) return FALSE;
     CamelMimePart *mime = e_mail_part_ref_mime_part(part);
     if (mime) {
-        g_autoptr(GSettings) prefs = rspamd_settings();
-        if (!prefs) { g_object_unref(mime); return FALSE; }
+        g_autoptr(GSettings) prefs = g_settings_new(PLUGIN_ID);
         g_autofree char *theme = g_settings_get_string(prefs, "theme");
         const GdkRGBA *bg = e_mail_formatter_get_color(formatter, E_MAIL_FORMATTER_COLOR_BODY);
         gboolean dark = g_str_equal(theme, "dark") ||

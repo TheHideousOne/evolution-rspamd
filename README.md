@@ -2,7 +2,9 @@
 
 **v0.2.1** · [Debian amd64](evolution-rspamd_0.2.1_amd64.deb) · [Flatpak x86_64](org.gnome.Evolution.Extension.rspamd-0.2.1-x86_64.flatpak)
 
-The published binaries are the original supplied packages. The shared source and packaging scripts were reconstructed from v0.2.0, the v0.2.1 branding and the embedded Flatpak manifest. Exact build equivalence is unverified.
+[Original native Debian archive](evolution-rspamd-native-deb.zip) · Includes the original source, build script, README, compiled module, test executable and Debian package.
+
+The native sources and Debian build script here match the supplied v0.2.1 archive. The Flatpak build script, manifest and settings patch were reconstructed using the supplied bundle. A matching Flatpak rebuild has not been verified.
 
 See how your mail server scored a message without leaving GNOME Evolution. Expand **Spam score** above the sender to see which rules raised or lowered the score.
 
@@ -59,7 +61,7 @@ A parent commit mismatch means this build targets another Evolution revision. Re
 
 ### Rebuilding packages
 
-Both scripts use the C sources in this directory. For Debian install the native build dependencies below and run `bash build-deb.sh` on amd64. For Flatpak install flatpak-builder, the matching Evolution stable Flatpak and org.gnome.Sdk//51, then run `bash build-flatpak.sh` on x86_64. Outputs go into `dist/`. The Flatpak script stages the shared source in a temporary src directory for the manifest.
+Both scripts use the C sources in this directory. Build in a clean working copy. For Debian install the native build dependencies below and run `bash build-deb.sh` on amd64 with Evolution 3.56.2. This replaces the .deb in the current directory. For Flatpak install patch, flatpak-builder, the matching Evolution stable Flatpak and org.gnome.Sdk//51, then run `bash build-flatpak.sh` on x86_64. The Flatpak script applies flatpak-settings.patch to a temporary copy of the native source and writes the bundle to `dist/`.
 
 ### Ubuntu and Debian source build
 

@@ -20,21 +20,3 @@ static inline char *score_color(GSettings *prefs, int index, gboolean dark)
     g_free(hex);
     return g_strdup(palette[dark][index]);
 }
-
-static inline GSettings *rspamd_settings(void)
-{
-#ifdef RSPAMD_FLATPAK_EXTENSION
-    g_autoptr(GError) error = NULL;
-    g_autoptr(GSettingsSchemaSource) source = g_settings_schema_source_new_from_directory(
-        "/app/evolution/extensions/rspamd/share/evolution-rspamd/schemas",
-        g_settings_schema_source_get_default(), FALSE, &error);
-    if (!source) {
-        g_warning("Rspamd settings unavailable: %s", error->message);
-        return NULL;
-    }
-    g_autoptr(GSettingsSchema) schema = g_settings_schema_source_lookup(source, PLUGIN_ID, FALSE);
-    return schema ? g_settings_new_full(schema, NULL, NULL) : NULL;
-#else
-    return g_settings_new(PLUGIN_ID);
-#endif
-}

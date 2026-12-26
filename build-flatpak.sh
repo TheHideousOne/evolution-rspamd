@@ -10,6 +10,7 @@ parent=$(flatpak info --show-commit org.gnome.Evolution//stable)
 test "$parent" = "$(cat "$id-0.2.1-x86_64.flatpak.parent-commit")" || { echo "Evolution parent commit mismatch"; exit 1; }
 mkdir "$work/src"
 cp Makefile *.c *.h *.in *.gschema.xml sample.eml "$work/src/"
+patch -d "$work/src" -p1 < flatpak-settings.patch
 cp "$id.json" "$work/"
 cd "$work"
 flatpak-builder --arch=x86_64 --repo=repo build "$id.json"
