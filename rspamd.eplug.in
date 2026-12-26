@@ -1,0 +1,10 @@
+<e-plugin-list>
+  <e-plugin type="shlib" id="one.thehideous.rspamd" name="Rspamd Spam Score" location="@MODULE@">
+    <author name="Bragi Austfjörð"/>
+    <description>Displays server spam scores, thresholds and filtering rules above message headers.
+
+The Hideous One LTD
+https://thehideous.one/
+https://github.com/TheHideousOne</description>
+  </e-plugin>
+</e-plugin-list>

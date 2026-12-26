@@ -1,0 +1,10 @@
+<schemalist>
+  <schema id="one.thehideous.rspamd" path="/one/thehideous/rspamd/">
+    <key name="expand" type="b"><default>false</default></key>
+    <key name="credits" type="b"><default>true</default></key>
+    <key name="theme" type="s"><choices><choice value="auto"/><choice value="light"/><choice value="dark"/></choices><default>'auto'</default></key>
+    <key name="low" type="s"><default>''</default></key>
+    <key name="medium" type="s"><default>''</default></key>
+    <key name="high" type="s"><default>''</default></key>
+  </schema>
+</schemalist>

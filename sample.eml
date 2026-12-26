@@ -1,0 +1,11 @@
+From: Example <sender@example.org>
+To: Reader <reader@example.net>
+Date: Tue, 10 Jun 2025 12:00:00 +0000
+Subject: Rspamd display test
+Message-ID: <rspamd-demo@example.org>
+X-Spamd-Result: default: False [4.20 / 6.00];
+ DEMO_POSITIVE(4.50)[example.org];
+ DEMO_NEGATIVE(-0.30)[]
+Content-Type: text/plain; charset=UTF-8
+
+Expand Spam score above the sender to see both demonstration rules.

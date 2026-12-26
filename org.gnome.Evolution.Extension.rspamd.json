@@ -1,0 +1,39 @@
+{
+  "id": "org.gnome.Evolution.Extension.rspamd",
+  "branch": "stable",
+  "runtime": "org.gnome.Evolution",
+  "runtime-version": "stable",
+  "sdk": "org.gnome.Sdk//51",
+  "build-options": {
+    "prefix": "/app/evolution/extensions/rspamd",
+    "prepend-ld-library-path": "/app/lib:/app/lib/evolution",
+    "prepend-pkg-config-path": "/app/lib/pkgconfig:/app/share/pkgconfig"
+  },
+  "modules": [
+    {
+      "name": "evolution-rspamd",
+      "buildsystem": "simple",
+      "sources": [
+        {
+          "path": "src",
+          "type": "dir"
+        }
+      ],
+      "build-commands": [
+        "test \"$(pkg-config --modversion evolution-shell-3.0)\" = 3.62.2",
+        "test \"$(pkg-config --variable=moduledir evolution-shell-3.0)\" = /app/lib/evolution/modules",
+        "test \"$(pkg-config --variable=privlibdir evolution-shell-3.0)\" = /app/lib/evolution",
+        "make clean",
+        "make check",
+        "make CFLAGS='-O2 -Wall -DRSPAMD_FLATPAK_EXTENSION'",
+        "test \"$FLATPAK_DEST\" = /app/evolution/extensions/rspamd",
+        "make install MODULEDIR=\"$FLATPAK_DEST/lib/evolution/modules\" PLUGINDIR=\"$FLATPAK_DEST/lib/evolution/plugins\" SCHEMADIR=\"$FLATPAK_DEST/share/evolution-rspamd/schemas\"",
+        "install -Dm644 sample.eml \"$FLATPAK_DEST/share/evolution-rspamd/sample.eml\"",
+        "test -s \"$FLATPAK_DEST/share/evolution-rspamd/schemas/gschemas.compiled\""
+      ]
+    }
+  ],
+  "build-extension": true,
+  "separate-locales": false,
+  "appstream-compose": false
+}

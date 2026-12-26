@@ -1,5 +1,9 @@
 # Evolution Rspamd
 
+**v0.2.1** · [Debian amd64](evolution-rspamd_0.2.1_amd64.deb) · [Flatpak x86_64](org.gnome.Evolution.Extension.rspamd-0.2.1-x86_64.flatpak)
+
+The published binaries are the original supplied packages. The shared source and packaging scripts were reconstructed from v0.2.0, the v0.2.1 branding and the embedded Flatpak manifest. Exact build equivalence is unverified.
+
 See how your mail server scored a message without leaving GNOME Evolution. Expand **Spam score** above the sender to see which rules raised or lowered the score.
 
 [Installation](#installation) · [Try it](#try-it) · [Troubleshooting](#troubleshooting) · [Contributing](#contributing)
@@ -22,7 +26,7 @@ The plugin reads existing message headers locally. It never sends messages for a
 
 ## Installation
 
-Use the native Evolution package from your distribution. Flatpak and Snap installations cannot load this system module.
+Choose the installer matching your Evolution installation. Snap is unsupported.
 
 | System | Installation method |
 | --- | --- |
@@ -34,11 +38,28 @@ Check your version and architecture with `evolution --version` and `dpkg --print
 
 ### Debian 13 package
 
-If you have the v0.2.0 release ZIP, extract it and run this command in the directory containing the installer. The same command upgrades v0.1.x.
+Download the Debian package above and run this command in its directory. The same command upgrades v0.1.x and v0.2.0.
 
 ```bash
-sudo apt install ./evolution-rspamd_0.2.0_amd64.deb
+sudo apt install ./evolution-rspamd_0.2.1_amd64.deb
 ```
+
+### Flatpak extension
+
+For Evolution 3.62.2 stable on x86_64, download the bundle and both companion files into one directory. Run these checks from that directory. Install only if both checks pass. Use the same installation scope as Evolution.
+
+```bash
+bundle=org.gnome.Evolution.Extension.rspamd-0.2.1-x86_64.flatpak
+sha256sum -c "$bundle.sha256" &&
+  test "$(flatpak info --show-commit org.gnome.Evolution//stable)" = "$(cat "$bundle.parent-commit")" &&
+  flatpak install --bundle "$bundle"
+```
+
+A parent commit mismatch means this build targets another Evolution revision. Remove with `flatpak uninstall org.gnome.Evolution.Extension.rspamd`.
+
+### Rebuilding packages
+
+Both scripts use the C sources in this directory. For Debian install the native build dependencies below and run `bash build-deb.sh` on amd64. For Flatpak install flatpak-builder, the matching Evolution stable Flatpak and org.gnome.Sdk//51, then run `bash build-flatpak.sh` on x86_64. Outputs go into `dist/`. The Flatpak script stages the shared source in a temporary src directory for the manifest.
 
 ### Ubuntu and Debian source build
 
